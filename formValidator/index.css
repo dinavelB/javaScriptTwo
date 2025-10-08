@@ -32,7 +32,19 @@ section{
     padding: 5px 10px 5px 5px;
 }
 section button{
-    width: 300px;
+    width: 200px;
+    height: 35px;
+    border-radius: 10px;
+    border: 1px solid gray;
+    background-color: aliceblue;
+    color: rgb(16, 179, 179);
+    transition: transform 0.5s ease;
+}
+section button:hover{
+    background-color: rgb(16, 179, 179);
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 2px 2px 2px 2px rgb(207, 221, 236);
 }
 #firstName, #lastName, #DoB, #emailAdd, #password, #phoneNumber{
     font-size: 13px;
@@ -41,4 +53,7 @@ section button{
 #firstName:focus, #lastName:focus, #DoB:focus, #emailAdd:focus, #password:focus, #phoneNumber:focus{
     outline: none;
     border-color: rgb(0, 0, 0);
+}
+#errorAlert{
+    text-align: center;
 }
