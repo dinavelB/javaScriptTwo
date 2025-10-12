@@ -1,83 +1,165 @@
 
-//declare first all the elements you will put a logic into.
-const firstName = document.querySelector('#firstName');
-const lastName = document.querySelector('#lastName');
-const DoB = document.querySelector('#DoB');
-const emailAdd = document.querySelector('#emailAdd');
-const password = document.querySelector('#password');
-const phoneNumber = document.querySelector('#phoneNumber');
-const errorAlert = document.querySelector('#errorAlert');
-const signUpButton = document.querySelector('#signUp');
+            //declare first all the elements you will put a logic into.
+            const firstName = document.querySelector('#firstName');
+            const lastName = document.querySelector('#lastName');
+            const DoB = document.querySelector('#DoB');
+            const emailAdd = document.querySelector('#emailAdd');
+            const passValue = document.querySelector('#password');
+            const phoneNumber = document.querySelector('#phoneNumber');
+            const errorAlert = document.querySelector('#errorAlert');
+            const signUpButton = document.querySelector('#signUp');
+            const strenghtPass = document.querySelector('#passwordStrength');
+            
+            const saveCredentials = JSON.parse(localStorage.getItem('credentials')) || [];
 
-const saveCredentials = JSON.parse(localStorage.getItem('credentials')) || [];
+
+            const credentials = saveCredentials;
+
+             //helper method for display
+                function errorDisplay(input, message){
+                    input.style.border = '2px solid red';
+                    errorAlert.textContent = message;
+                    errorAlert.style.color = 'red'
+                }
+               
+                //passValue strength
+                function strengthCheckerpassValue(passwordText){
+                    let passValueStrengthIndicator = strenghtPass;
+                    let strength = 0;
+
+                    if (passwordText.length >= 8) strength++;
+                    if (/[A-Z]/.test(passwordText)) strength++;
+                    if (/[0-9]/.test(passwordText)) strength++;
+                    if (/[@$!%*?&]/.test(passwordText)) strength++
 
 
-const credentials = saveCredentials;
+                    switch(strength){
+                        case 0:
+                            case 1: 
+                            passValueStrengthIndicator.textContent = 'weak password'
+                            passValueStrengthIndicator.style.color = 'red'
+                             passValue.style.border = '1px solid red'
+                             break;
+                            case 2:
+                            case 3:
+                            passValueStrengthIndicator.textContent = 'medium password'
+                            passValueStrengthIndicator.style.color = 'orange'
+                            passValue.style.border = '1px solid orange'
+                            break;
+                            case 4:
+                            passValueStrengthIndicator.textContent = 'strong password'
+                            passValueStrengthIndicator.style.color = 'green'
+                            passValue.style.border = '1px solid green'
+                            break;
+                    }
 
-//signUpbutton clickevent 'when click' onlick, () => this is called a callback function
-signUpButton.addEventListener('click', () =>{
-    
-    function checkValue(){
-        try{
-            let isValid = true;
+                    if(passwordText.length === 0){
+                    passValue.style.border = ''
+                    passValueStrengthIndicator.style.color = ''
+                    passValueStrengthIndicator.textContent = ''
+                    }
 
-        const inputs = [firstName, lastName, DoB, emailAdd, password, phoneNumber]
-        for(let userInfo of inputs){
-            if(userInfo.value.trim() === ''){
-                userInfo.style.border = '2px solid red'
+                }
+                passValue.addEventListener('input', () => strengthCheckerpassValue(passValue.value))
 
-                errorAlert.innerHTML = 'Please input all fields';
-                errorAlert.style.color = 'red';
+             function checkValue(){
+                    try{
+                        let isValid = true;
 
-                 isValid = false;
-            }else {
-                userInfo.style.border = '1px solid gray'
-                errorAlert.innerHTML = '';
+                    const inputs = [firstName, lastName, DoB, emailAdd, passValue, phoneNumber]
+                    for(let userInfo of inputs){
+                        if(userInfo.value.trim() === ''){
+                            userInfo.style.border = '2px solid red'
 
-                //this is how you open another html file.
-                window.location.href = 'landingPage.html';
-            }
-        }
+                            errorAlert.innerHTML = 'Please input all fields';
+                            errorAlert.style.color = 'red';
 
-        //if true then it will push to the array credentials
-        if(isValid){
-            function userCredentials(firstName, lastName, DoB, emailAdd, password, phoneNumber){
-                const returnUserCredentials = {
-                    firstName,
-                    lastName,
-                    DoB,
-                    emailAdd,
-                    password,
-                    phoneNumber
+                            isValid = false;
+                        }else {
+                            userInfo.style.border = '1px solid gray'
+                            errorAlert.innerHTML = '';
+                        }
+                    }
+                    //any character that is notspace and not@ since ^negates and the start of negation is the \ and so on
+                        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                        if(!emailPattern.test(emailAdd.value)){
+
+                            errorDisplay(emailAdd, 'please enter a valid email address')
+                        
+                            isValid = false
+                        }
+
+                        const phoneNumFormat = /^[0-9]{11}$/;
+                        if(!phoneNumFormat.test(phoneNumber.value)){
+
+                            errorDisplay(phoneNumber, 'please enter a valid phone number')
+                            isValid = false
+
+                        }
+                        const userPass = passValue;
+                        if(userPass.value.length < 8){
+
+                           errorDisplay(userPass, 'please enter a valid passValue')
+                            isValid = false
+                        }
+
+                        const isDuplicate = credentials.some((user) => 
+                            user.emailAdd === emailAdd.value
+                        );
+
+                        if(isDuplicate){
+
+                          errorDisplay(emailAdd, 'email address is already exists!')
+                            isValid = false
+                        }
+
+                    //if true then it will push to the array credentials
+                    if(isValid){
+
+                        //pass the value of inputs, by the method userCredentials
+                       
+                        userCredentials(
+                            firstName.value,
+                            lastName.value,
+                            DoB.value,
+                            emailAdd.value,
+                            passValue.value,
+                            phoneNumber.value
+                        )
+                
+
+                        for(let userInfo of inputs){
+                            userInfo.value = '';
+                        }
+                            //this is how you open another html file.
+                            window.location.href = 'landingPage.html';
+                    }
+                    }catch(error){
+                        console.log('your error is at ', error.message)
+                    }
+                    console.log(credentials);
                 }
 
-                credentials.push(returnUserCredentials)
+             function userCredentials(firstName, lastName, DoB, emailAdd, passValue, phoneNumber){
+                            const returnUserCredentials = {
+                                //direct asssignment, no need to use the userCredentials method in order to pass. refer to comment below.
+                                firstName,
+                                lastName,
+                                DoB,
+                                emailAdd,
+                                passValue,
+                                phoneNumber
+                            }
 
-                localStorage.setItem('credentials', JSON.stringify(credentials));
-            }
+                            credentials.push(returnUserCredentials)
 
-            //pass the value of inputs, by the method userCredentials
-            userCredentials(
-                firstName.value,
-                lastName.value,
-                DoB.value,
-                emailAdd.value,
-                password.value,
-                phoneNumber.value
-            )
+                            localStorage.setItem('credentials', JSON.stringify(credentials));
+                        }
 
-            for(let userInfo of inputs){
-                userInfo.value = '';
-            }
-        }
-        }catch(error){
-            console.log('your error is at ', error.message)
-        }
-    }
-    //always call the method if it has a method in order to run the logic/program
-    checkValue();
-    console.log(credentials);
-})
+            //signUpbutton clickevent 'when click' onlick, () => this is called a callback function
+            signUpButton.addEventListener('click', () =>{
+                checkValue();
+            })
 
 
 

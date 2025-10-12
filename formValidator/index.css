@@ -57,3 +57,6 @@ section button:hover{
 #errorAlert{
     text-align: center;
 }
+#passwordStrength{
+    text-align: center;
+}
