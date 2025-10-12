@@ -46,11 +46,11 @@ section button:hover{
     transform: translateY(-5px);
     box-shadow: 2px 2px 2px 2px rgb(207, 221, 236);
 }
-#firstName, #lastName, #DoB, #emailAdd, #password, #phoneNumber{
+#firstName, #lastName, #DoB, #emailAdd, #password, #phoneNumber, #confirmPass{
     font-size: 13px;
     padding-left: 20px;
 }
-#firstName:focus, #lastName:focus, #DoB:focus, #emailAdd:focus, #password:focus, #phoneNumber:focus{
+#firstName:focus, #lastName:focus, #DoB:focus, #emailAdd:focus, #password:focus, #phoneNumber:focus, #confirmPass:focus{
     outline: none;
     border-color: rgb(0, 0, 0);
 }

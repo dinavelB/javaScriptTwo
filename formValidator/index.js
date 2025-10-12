@@ -9,6 +9,7 @@
             const errorAlert = document.querySelector('#errorAlert');
             const signUpButton = document.querySelector('#signUp');
             const strenghtPass = document.querySelector('#passwordStrength');
+            const confirmPassword = document.querySelector("#confirmPass");
             
             const saveCredentials = JSON.parse(localStorage.getItem('credentials')) || [];
 
@@ -21,11 +22,32 @@
                     errorAlert.textContent = message;
                     errorAlert.style.color = 'red'
                 }
-               
+
+                function passConfirmation(thePass){
+                     let reconfirmPass = confirmPassword.value;
+
+                     if(thePass.length === 0 || reconfirmPass.length === 0){
+                       errorDisplay(confirmPassword, 'Please fill both field')
+                       return false;
+                    }
+                    if (thePass !== reconfirmPass){
+                        errorDisplay(confirmPassword, 'Password do not match')
+                        return false;
+                    } else {
+                       confirmPassword.style.border = ''
+                       confirmPassword.style.color = ''
+                        passValue.style.border = ''
+                        passValue.style.color = ''
+
+                        return true;
+                    }
+                }
                 //passValue strength
                 function strengthCheckerpassValue(passwordText){
                     let passValueStrengthIndicator = strenghtPass;
                     let strength = 0;
+
+                    let passIndicator;
 
                     if (passwordText.length >= 8) strength++;
                     if (/[A-Z]/.test(passwordText)) strength++;
@@ -39,20 +61,32 @@
                             passValueStrengthIndicator.textContent = 'weak password'
                             passValueStrengthIndicator.style.color = 'red'
                              passValue.style.border = '1px solid red'
+
+                             passIndicator = false;
                              break;
                             case 2:
                             case 3:
                             passValueStrengthIndicator.textContent = 'medium password'
                             passValueStrengthIndicator.style.color = 'orange'
                             passValue.style.border = '1px solid orange'
+
+                            passIndicator = false
                             break;
                             case 4:
                             passValueStrengthIndicator.textContent = 'strong password'
                             passValueStrengthIndicator.style.color = 'green'
                             passValue.style.border = '1px solid green'
+
+                            passIndicator = true;
                             break;
                     }
 
+                    if(indicator){
+                    passValue.style.border = ''
+                    passValueStrengthIndicator.style.color = ''
+                    passValueStrengthIndicator.textContent = ''
+                    }
+                    
                     if(passwordText.length === 0){
                     passValue.style.border = ''
                     passValueStrengthIndicator.style.color = ''
@@ -158,8 +192,11 @@
 
             //signUpbutton clickevent 'when click' onlick, () => this is called a callback function
             signUpButton.addEventListener('click', () =>{
-                checkValue();
+                let password = passConfirmation(passValue.value)
+                if (password){
+                    checkValue()
+                }
             })
 
 
-
+        
